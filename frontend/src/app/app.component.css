@@ -12,16 +12,19 @@
 .layout {
   display: flex;
   min-height: 100vh;
+  background: #020a1a;
 }
 
 .sidebar {
   width: 300px;
-  background: #03102a;
-  color: #fff;
+  background: #ffe480;
+  color: #03102a;
   padding: 32px 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
+  border-right: 1px solid #f5c135;
+  box-shadow: inset -6px 0 20px rgba(255, 163, 0, 0.25);
 }
 
 .brand {
@@ -43,11 +46,12 @@
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0;
+  color: var(--dark);
 }
 
 .brand__subtitle {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(15, 23, 42, 0.7);
 }
 
 .primary-btn {
@@ -72,6 +76,15 @@
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
 }
 
+.composer .primary-btn {
+  background: #0c4da2;
+  color: #ffffff;
+}
+
+.composer .primary-btn:not(:disabled):hover {
+  box-shadow: 0 12px 24px rgba(12, 77, 162, 0.35);
+}
+
 .conversation-list {
   flex: 1;
   overflow-y: auto;
@@ -82,18 +95,19 @@
 
 .conversation-card {
   border: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(3, 16, 42, 0.08);
   border-radius: 16px;
   padding: 14px;
   text-align: left;
-  color: inherit;
+  color: var(--dark);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .conversation-card.active,
 .conversation-card:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(3, 16, 42, 0.18);
+  transform: translateY(-1px);
 }
 
 .conversation-card__title {
@@ -103,7 +117,7 @@
 
 .conversation-card__meta {
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(3, 16, 42, 0.7);
 }
 
 .muted {
@@ -116,49 +130,55 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  background: transparent;
+  color: #f4f6ff;
 }
 
 .chat-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  color: inherit;
 }
 
 .chat-header h1 {
   margin: 0;
+  color: #ffffff;
 }
 
 .subtitle {
   margin: 6px 0 0;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .status-chip {
   padding: 10px 16px;
   border-radius: 999px;
   font-weight: 600;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
 }
 
 .status-chip.online {
-  background: rgba(12, 77, 162, 0.1);
-  color: var(--blue);
+  background: rgba(255, 255, 255, 0.15);
+  color: #86ffe0;
 }
 
 .status-chip.offline {
-  background: rgba(255, 212, 71, 0.15);
-  color: var(--yellow-dark);
+  background: rgba(255, 212, 71, 0.25);
+  color: #ffe480;
 }
 
 .messages {
   flex: 1;
-  background: var(--surface);
+  background: #ffffff;
   border-radius: 24px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  color: var(--dark);
 }
 
 .message {
@@ -175,7 +195,7 @@
 .message.user {
   align-self: flex-end;
   background: var(--yellow);
-  color: var(--dark);
+  color: #03102a;
   border-bottom-right-radius: 4px;
 }
 
@@ -189,24 +209,25 @@
 .empty-state {
   text-align: center;
   margin: auto;
-  color: var(--muted);
+  color: #03102a;
 }
 
 .context-panel {
-  background: var(--surface);
+  background: #ffffff;
   border-radius: 24px;
   padding: 24px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
   gap: 16px;
+  color: var(--dark);
 }
 
 .context-panel__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--muted);
+  color: #03102a;
 }
 
 .context-grid {
@@ -259,6 +280,7 @@
   font-size: 1rem;
   min-height: 70px;
   resize: vertical;
+  background: #ffffff;
 }
 
 @media (max-width: 960px) {
