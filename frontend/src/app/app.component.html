@@ -1,0 +1,100 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <img [src]="logoPath" alt="HIMYM logo" class="brand__logo" />
+      <div>
+        <p class="brand__title">HIMYM Virtual Assistant</p>
+        <span class="brand__subtitle">"Challenge accepted: find the answer".</span>
+      </div>
+    </div>
+
+    <button class="primary-btn" (click)="createConversation()">+ New chat</button>
+
+    <div class="conversation-list">
+      <button
+        *ngFor="let conversation of conversations(); trackBy: conversationTrackBy"
+        class="conversation-card"
+        [class.active]="conversation.id === activeConversation()?.id"
+        (click)="selectConversation(conversation.id)"
+      >
+        <span class="conversation-card__title">
+          {{ conversation.title || 'Conversazione' }}
+        </span>
+        <span class="conversation-card__meta">
+          {{ conversation.updated_at | date : 'short' }}
+        </span>
+      </button>
+      <p *ngIf="!conversations().length" class="muted">
+        Nessuna conversazione salvata
+      </p>
+    </div>
+  </aside>
+
+  <main class="chat-panel">
+    <header class="chat-header">
+      <div>
+        <h1>{{ activeConversation()?.title || 'Benvenuto!' }}</h1>
+        <p class="subtitle">
+          Chiedimi qualunque cosa sul mondo di How I Met Your Mother
+        </p>
+      </div>
+      <div class="status-chip" [class.online]="!loading()" [class.offline]="loading()">
+        {{ loading() ? 'In corso...' : 'Pronto' }}
+      </div>
+    </header>
+
+    <section class="messages">
+      <ng-container *ngIf="activeConversation(); else placeholder">
+        <article
+          *ngFor="let message of activeConversation()!.messages; trackBy: messagesTrackBy"
+          class="message"
+          [class.user]="message.role === 'user'"
+          [class.assistant]="message.role === 'assistant'"
+        >
+          <ng-container [ngSwitch]="message.role">
+            <p *ngSwitchCase="'user'">{{ message.content }}</p>
+            <div *ngSwitchDefault [innerHTML]="message.content"></div>
+          </ng-container>
+        </article>
+      </ng-container>
+      <ng-template #placeholder>
+        <div class="empty-state">
+          <h3>Inizia una nuova conversazione</h3>
+          <p>Ti guiderò tra episodi, personaggi e curiosità della serie.</p>
+        </div>
+      </ng-template>
+    </section>
+
+    <section class="context-panel" *ngIf="contexts().length">
+      <header class="context-panel__header">
+        <h2>Contesto utilizzato</h2>
+        <small>max {{ maxContexts }} chunk</small>
+      </header>
+      <div class="context-grid">
+        <article class="context-card" *ngFor="let ctx of contexts(); index as i">
+          <a
+            class="context-chip"
+            [href]="ctx.url || '#'"
+            target="_blank"
+            rel="noopener"
+          >
+            [{{ ctx.id || i + 1 }}] {{ ctx.page_title || 'Pagina sconosciuta' }}
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <form class="composer" (ngSubmit)="submit()">
+      <textarea
+        [(ngModel)]="messageValue"
+        name="message"
+        placeholder="Scrivi qui la tua domanda..."
+        rows="2"
+        [disabled]="loading()"
+      ></textarea>
+      <button class="primary-btn" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Invio...' : 'Invia' }}
+      </button>
+    </form>
+  </main>
+</div>
